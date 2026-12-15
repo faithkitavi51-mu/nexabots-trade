@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deriv Active Markets & Tick Stream</title>
+</head>
+<body>
+  <select id="market-select"></select>
+  <button id="sub-btn">Subscribe Ticks</button>
+  <pre id="output"></pre>
+
+  <script>
+    const ws = new WebSocket("wss://ws.derivws.com/websockets/v3?app_id=1089");
+    const select = document.getElementById("market-select");
+    const out = document.getElementById("output");
+
+    ws.onopen = () => {
+      ws.send(JSON.stringify({ active_symbols: "brief", req_id: 1 }));
+    };
+
+    ws.onmessage = (event) => {
+      const data = JSON.parse(event.data);
+
+      if (data.msg_type === "active_symbols" && Array.isArray(data.active_symbols)) {
+        select.innerHTML = "";
+        data.active_symbols
+          .filter((item) => !item.is_trading_suspended)
+          .forEach((item) => {
+            const opt = document.createElement("option");
+            opt.value = item.underlying_symbol;
+            opt.textContent = `${item.underlying_symbol_name} (${item.underlying_symbol}) [${item.market}]`;
+            select.appendChild(opt);
+          });
+      }
+
+      if (data.msg_type === "tick" && data.tick) {
+        out.textContent = JSON.stringify(data.tick, null, 2);
+      }
+    };
+
+    document.getElementById("sub-btn").addEventListener("click", () => {
+      const symbol = select.value;
+      if (!symbol) return;
+      ws.send(JSON.stringify({ forget_all: "ticks" }));
+      ws.send(JSON.stringify({ ticks: symbol, subscribe: 1 }));
+    });
+  </script>
+</body>
+</html>
