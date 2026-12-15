@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexaBots Trade — Complete Trading Hub</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #131a26;
+      --panel-2: #192232;
+      --border: #253247;
+      --text: #eef2f7;
+      --muted: #8b9bb4;
+      --accent: #00d09c;
+      --accent-2: #3b82f6;
+      --danger: #ef4444;
+      --warn: #f59e0b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .top-bar {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #071018;
+      font-size: 0.95rem;
+    }
+
+    .brand h1 { font-size: 1.1rem; font-weight: 700; }
+    .brand small { display: block; color: var(--muted); font-size: 0.75rem; }
+
+    .conn-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    input, select, button {
+      font-family: inherit;
+      font-size: 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    input, select {
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 8px 10px;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    button {
+      padding: 8px 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.05s ease;
+    }
+
+    button:active { transform: scale(0.99); }
+    button:hover { opacity: 0.92; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #061210;
+      border-color: transparent;
+    }
+
+    .btn-blue {
+      background: var(--accent-2);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .btn-ghost {
+      background: var(--panel-2);
+      color: var(--text);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--danger);
+    }
+
+    .dot.online { background: var(--accent); }
+
+    .tabs {
+      max-width: 1280px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      padding: 9px 14px;
+      font-size: 0.85rem;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #061210;
+      border-color: transparent;
+      font-weight: 700;
+    }
+
+    main {
+      max-width: 1280px;
+      margin: 14px auto 40px;
+      padding: 0 16px;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .card h2 {
+      font-size: 1rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .field {
+      margin-bottom: 11px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input, .field select {
+      width: 100%;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .digit-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .digit-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .digit-num {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .digit-pct {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .bar-wrap {
+      height: 5px;
+      background: var(--bg);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 5px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--accent-2);
+      width: 0%;
+    }
+
+    .tick-stream {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      min-height: 34px;
+    }
+
+    .tick-chip {
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+    }
+
+    .tick-chip.latest {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .chart-frame {
+      width: 100%;
+      height: 520px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+    }
+
+    .log-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      height: 240px;
+      overflow-y: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+    }
+
+    .log-line {
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      color: var(--muted);
+    }
+
+    .log-line span.time { color: var(--accent-2); margin-right: 6px; }
+    .log-line.ok { color: var(--accent); }
+    .log-line.err { color: var(--danger); }
+    .log-line.warn { color: var(--warn); }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.05rem;
+    }
+
+    .stat-box small {
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+
+    .notice {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top-bar">
+      <div class="brand">
+        <div class="brand-badge">NB</div>
+        <div>
+          <h1>NexaBots Trade Hub</h1>
+          <small id="account-meta">Disconnected • Ready for Deriv WebSocket</small>
+        </div>
+      </div>
+      <div class="status-pill">
+        <span class="dot" id="ws-dot"></span>
+        <span id="ws-status">Offline</span>
+        <strong id="balance-display" style="margin-left: 6px;">--</strong>
+      </div>
+    </div>
+
+    <div class="conn-controls">
+      <input type="text" id="app-id" placeholder="App ID (e.g. 1089)" value="1089" style="width: 110px;" />
+      <input type="password" id="api-token" placeholder="Deriv API Token (Read + Trade)" style="flex: 1; min-width: 190px;" />
+      <button class="btn-primary" id="connect-btn" onclick="connectDeriv()">Connect</button>
+      <button class="btn-ghost" onclick="disconnectDeriv()">Disconnect</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="analysis" onclick="switchTab('analysis')">Analysis Tool</button>
+    <button class="tab-btn" data-tab="chart" onclick="switchTab('chart')">TradingView</button>
+    <button class="tab-btn" data-tab="bulk" onclick="switchTab('bulk')">Bulk Trader</button>
+    <button class="tab-btn" data-tab="manual" onclick="switchTab('manual')">Manual Trader</button>
+    <button class="tab-btn" data-tab="bots" onclick="switchTab('bots')">Trading Bots</button>
+  </nav>
+
+  <main>
+    <!-- 1. ANALYSIS TOOL -->
+    <section id="tab-analysis" class="tab-panel active">
+      <div class="card">
+        <h2>
+          <span>Digit & Tick Analysis Tool</span>
+          <select id="analysis-symbol" onchange="subscribeTicks(this.value)">
+            <option value="R_100">Volatility 100 Index (R_100)</option>
+            <option value="R_50">Volatility 50 Index (R_50)</option>
+            <option value="R_25">Volatility 25 Index (R_25)</option>
+            <option value="R_10">Volatility 10 Index (R_10)</option>
+            <option value="1HZ100V">Volatility 100 (1s)</option>
+          </select>
+        </h2>
+
+        <div class="stats-strip">
+          <div class="stat-box">
+            <strong id="last-price">--</strong>
+            <small>Latest Spot</small>
+          </div>
+          <div class="stat-box">
+            <strong id="even-odd-ratio">0% / 0%</strong>
+            <small>Even / Odd</small>
+          </div>
+          <div class="stat-box">
+            <strong id="over-under-ratio">0% / 0%</strong>
+            <small>Over 4 / Under 5</small>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Pattern & Streak Detector</label>
+          <div class="stat-box" style="text-align: left;">
+            <strong id="streak-readout" style="font-size: 0.92rem; color: var(--accent);">Waiting for live ticks...</strong>
+            <small id="hot-cold-readout">Hot / Cold digits will update automatically once ticks stream in.</small>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Recent Last Digits (Last 20 Ticks)</label>
+          <div class="tick-stream" id="tick-stream"></div>
+        </div>
+
+        <div class="digit-grid" id="digit-grid"></div>
+      </div>
+    </section>
+
+    <!-- 2. TRADINGVIEW -->
+    <section id="tab-chart" class="tab-panel">
+      <div class="card">
+        <h2>
+          <span>TradingView Charts</span>
+          <select id="tv-symbol-select" onchange="loadTradingView(this.value)">
+            <option value="FX:EURUSD">EUR/USD</option>
+            <option value="OANDA:XAUUSD">Gold (XAU/USD)</option>
+            <option value="BINANCE:BTCUSDT">Bitcoin (BTC/USDT)</option>
+            <option value="FX:GBPUSD">GBP/USD</option>
+            <option value="FX:USDJPY">USD/JPY</option>
+          </select>
+        </h2>
+        <div class="chart-frame" id="tv-container"></div>
+        <p class="notice">TradingView embed loads live market charts directly inside your hub.</p>
+      </div>
+    </section>
+
+    <!-- 3. BULK TRADER -->
+    <section id="tab-bulk" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Bulk Trader</h2>
+          <div class="row-2">
+            <div class="field">
+              <label>Symbol</label>
+              <select id="bulk-symbol" onchange="subscribeTicks(this.value)">
+                <option value="R_100">Volatility 100 Index (R_100)</option>
+                <option value="R_50">Volatility 50 Index (R_50)</option>
+                <option value="R_25">Volatility 25 Index (R_25)</option>
+                <option value="R_10">Volatility 10 Index (R_10)</option>
+                <option value="1HZ100V">Volatility 100 (1s)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Contract Type</label>
+              <select id="bulk-contract" onchange="toggleBarrier('bulk-contract', 'bulk-barrier-wrap')">
+                <option value="DIGITEVEN">Digits Even</option>
+                <option value="DIGITODD">Digits Odd</option>
+                <option value="DIGITOVER">Digits Over</option>
+                <option value="DIGITUNDER">Digits Under</option>
+                <option value="CALL">Higher / Rise</option>
+                <option value="PUT">Lower / Fall</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label>Stake per Trade (USD)</label>
+              <input type="number" id="bulk-stake" step="0.1" min="0.35" value="1" />
+            </div>
+            <div class="field">
+              <label>Number of Orders</label>
+              <input type="number" id="bulk-count" min="1" max="50" value="5" />
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label>Duration (Ticks)</label>
+              <input type="number" id="bulk-duration" min="1" max="10" value="1" />
+            </div>
+            <div class="field">
+              <label>Delay Between Orders (ms)</label>
+              <input type="number" id="bulk-delay" min="100" max="5000" step="100" value="400" />
+            </div>
+          </div>
+
+          <div class="field" id="bulk-barrier-wrap" style="display: none;">
+            <label>Prediction Digit (0–9)</label>
+            <input type="number" id="bulk-barrier" min="0" max="9" value="4" />
+          </div>
+
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn-primary" onclick="runBulkOrders()">Execute Bulk Batch</button>
+            <button class="btn-danger" onclick="stopBulkOrders()">Stop Batch</button>
+          </div>
+          <p class="notice">Requires a connected Deriv API token with <strong>Trade</strong> scope.</p>
+        </div>
+
+        <div class="card">
+          <h2>Bulk Execution Log</h2>
+          <div class="log-box" id="bulk-log"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MANUAL TRADER -->
+    <section id="tab-manual" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Manual Trader</h2>
+          <div class="row-2">
+            <div class="field">
+              <label>Symbol</label>
+              <select id="manual-symbol" onchange="subscribeTicks(this.value)">
+                <option value="R_100">Volatility 100 Index (R_100)</option>
+                <option value="R_50">Volatility 50 Index (R_50)</option>
+                <option value="R_25">Volatility 25 Index (R_25)</option>
+                <option value="R_10">Volatility 10 Index (R_10)</option>
+                <option value="1HZ100V">Volatility 100 (1s)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Contract Type</label>
+              <select id="manual-contract" onchange="toggleBarrier('manual-contract', 'manual-barrier-wrap')">
+                <option value="DIGITEVEN">Digits Even</option>
+                <option value="DIGITODD">Digits Odd</option>
+                <option value="DIGITOVER">Digits Over</option>
+                <option value="DIGITUNDER">Digits Under</option>
+                <option value="CALL">Higher / Rise</option>
+                <option value="PUT">Lower / Fall</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label>Stake (USD)</label>
+              <input type="number" id="manual-stake" step="0.1" min="0.35" value="1" />
+            </div>
+            <div class="field">
+              <label>Duration (Ticks)</label>
+              <input type="number" id="manual-duration" min="1" max="10" value="1" />
+            </div>
+          </div>
+
+          <div class="field" id="manual-barrier-wrap" style="display: none;">
+            <label>Prediction Digit (0–9)</label>
+            <input type="number" id="manual-barrier" min="0" max="9" value="4" />
+          </div>
+
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn-primary" onclick="placeManualTrade()">Place Trade Now</button>
+            <button class="btn-blue" onclick="requestProposal()">Check Payout / Quote</button>
+          </div>
+          <p class="notice">Places a single contract immediately on your connected Deriv account.</p>
+        </div>
+
+        <div class="card">
+          <h2>Manual Trade & Contract Log</h2>
+          <div class="log-box" id="manual-log"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. TRADING BOTS -->
+    <section id="tab-bots" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Automated Trading Bots</h2>
+          <div class="row-2">
+            <div class="field">
+              <label>Bot Strategy</label>
+              <select id="bot-strategy">
+                <option value="even_streak">Even after 3+ Odd digits</option>
+                <option value="odd_streak">Odd after 3+ Even digits</option>
+                <option value="over_4">Over 4 after digit ≤ 2</option>
+                <option value="under_5">Under 5 after digit ≥ 7</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Base Stake (USD)</label>
+              <input type="number" id="bot-stake" step="0.1" min="0.35" value="0.5" />
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label>Take Profit (USD)</label>
+              <input type="number" id="bot-tp" step="0.5" value="10" />
+            </div>
+            <div class="field">
+              <label>Stop Loss (USD)</label>
+              <input type="number" id="bot-sl" step="0.5" value="10" />
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 8px;">
+            <button class="btn-primary" id="bot-start-btn" onclick="startBot()">Start Bot</button>
+            <button class="btn-danger" onclick="stopBot()">Stop Bot</button>
+          </div>
+          <p class="notice">Monitors live ticks on the active symbol and executes trades when your rule triggers.</p>
+        </div>
+
+        <div class="card">
+          <h2>Bot Activity Log</h2>
+          <div class="log-box" id="bot-log"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let ws = null;
+    let activeSymbol = "R_100";
+    let ticks = [];
+    let digitCounts = Array(10).fill(0);
+    let bulkStopFlag = false;
+    let botRunning = false;
+    let botPnl = 0;
+    let botCooldown = false;
+
+    function nowTime() {
+      return new Date().toLocaleTimeString([], { hour12: false });
+    }
+
+    function appendLog(boxId, msg, type = "") {
+      const box = document.getElementById(boxId);
+      if (!box) return;
+      const line = document.createElement("div");
+      line.className = `log-line ${type}`;
+      line.innerHTML = `<span class="time">[${nowTime()}]</span>${msg}`;
+      box.prepend(line);
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".tab-panel").forEach((panel) => {
+        panel.classList.toggle("active", panel.id === `tab-${tabName}`);
+      });
+      if (tabName === "chart" && !document.getElementById("tv-container").dataset.loaded) {
+        loadTradingView(document.getElementById("tv-symbol-select").value);
+      }
+    }
+
+    function toggleBarrier(selectId, wrapId) {
+      const type = document.getElementById(selectId).value;
+      const show = type === "DIGITOVER" || type === "DIGITUNDER";
+      document.getElementById(wrapId).style.display = show ? "block" : "none";
+    }
+
+    function connectDeriv() {
+      const appId = document.getElementById("app-id").value.trim() || "1089";
+      const token = document.getElementById("api-token").value.trim();
+
+      if (ws) ws.close();
+
+      ws = new WebSocket(`wss://ws.derivws.com/websockets/v3?app_id=${encodeURIComponent(appId)}`);
+
+      ws.onopen = () => {
+        document.getElementById("ws-dot").classList.add("online");
+        document.getElementById("ws-status").textContent = "Connected";
+        appendLog("bulk-log", `Connected to Deriv (App ID: ${appId})`, "ok");
+        appendLog("manual-log", `Connected to Deriv (App ID: ${appId})`, "ok");
+
+        if (token) {
+          ws.send(JSON.stringify({ authorize: token }));
+        } else {
+          appendLog("manual-log", "Connected in tick-only mode (add API token to trade)", "warn");
+        }
+
+        subscribeTicks(activeSymbol);
+      };
+
+      ws.onmessage = (event) => {
+        const data = JSON.parse(event.data);
+
+        if (data.error) {
+          const errMsg = `Deriv error: ${data.error.message}`;
+          appendLog("bulk-log", errMsg, "err");
+          appendLog("manual-log", errMsg, "err");
+          appendLog("bot-log", errMsg, "err");
+          return;
+        }
+
+        if (data.msg_type === "authorize") {
+          const auth = data.authorize;
+          document.getElementById("account-meta").textContent =
+            `${auth.loginid} (${auth.currency})`;
+          document.getElementById("balance-display").textContent =
+            `${Number(auth.balance).toFixed(2)} ${auth.currency}`;
+          ws.send(JSON.stringify({ balance: 1, subscribe: 1 }));
+          appendLog("manual-log", `Authorized account ${auth.loginid}`, "ok");
+        }
+
+        if (data.msg_type === "balance") {
+          document.getElementById("balance-display").textContent =
+            `${Number(data.balance.balance).toFixed(2)} ${data.balance.currency}`;
+        }
+
+        if (data.msg_type === "tick" && data.tick) {
+          handleTick(data.tick);
+        }
+
+        if (data.msg_type === "proposal" && data.proposal) {
+          appendLog(
+            "manual-log",
+            `Quote: ${data.proposal.longcode} | Payout: $${Number(data.proposal.payout).toFixed(2)}`,
+            "ok"
+          );
+        }
+
+        if (data.msg_type === "buy" && data.buy) {
+          const info = `Bought #${data.buy.contract_id} (${data.buy.longcode}) — $${data.buy.buy_price}`;
+          appendLog("bulk-log", info, "ok");
+          appendLog("manual-log", info, "ok");
+          if (botRunning) appendLog("bot-log", info, "ok");
+          ws.send(JSON.stringify({ proposal_open_contract: 1, contract_id: data.buy.contract_id, subscribe: 1 }));
+        }
+
+        if (data.msg_type === "proposal_open_contract" && data.proposal_open_contract) {
+          const poc = data.proposal_open_contract;
+          if (poc.is_sold) {
+            const profit = Number(poc.profit || 0);
+            botPnl += profit;
+            const statusType = profit >= 0 ? "ok" : "err";
+            appendLog(
+              "manual-log",
+              `Contract #${poc.contract_id} closed: ${profit >= 0 ? "+" : ""}${profit.toFixed(2)} USD`,
+              statusType
+            );
+            if (botRunning) {
+              appendLog(
+                "bot-log",
+                `Contract #${poc.contract_id} P/L: ${profit >= 0 ? "+" : ""}${profit.toFixed(2)} (Session: ${botPnl.toFixed(2)})`,
+                statusType
+              );
+            }
+          }
+        }
+      };
+
+      ws.onclose = () => {
+        document.getElementById("ws-dot").classList.remove("online");
+        document.getElementById("ws-status").textContent = "Offline";
+      };
+    }
+
+    function disconnectDeriv() {
+      if (ws) {
+        ws.close();
+        ws = null;
+      }
+      document.getElementById("ws-dot").classList.remove("online");
+      document.getElementById("ws-status").textContent = "Offline";
+      document.getElementById("account-meta").textContent = "Disconnected • Ready for Deriv WebSocket";
+    }
+
+    function subscribeTicks(symbol) {
+      activeSymbol = symbol;
+      ["bulk-symbol", "manual-symbol", "analysis-symbol"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = symbol;
+      });
+      ticks = [];
+      digitCounts = Array(10).fill(0);
+      renderDigitGrid();
+
+      if (ws && ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({ forget_all: "ticks" }));
+        ws.send(JSON.stringify({ ticks: symbol, subscribe: 1 }));
+      }
+    }
+
+    function getLastDigit(quote) {
+      const str = Number(quote).toFixed(2);
+      return Number(str.charAt(str.length - 1));
+    }
+
+    function handleTick(tick) {
+      const digit = getLastDigit(tick.quote);
+      ticks.push({ quote: tick.quote, digit });
+      if (ticks.length > 50) ticks.shift();
+      digitCounts[digit] += 1;
+
+      document.getElementById("last-price").textContent = tick.quote;
+      renderTickStream();
+      renderDigitGrid();
+      updateDetectors(digit);
+
+      if (botRunning && !botCooldown) {
+        evaluateBotRule(digit);
+      }
+    }
+
+    function updateDetectors(latestDigit) {
+      if (ticks.length === 0) return;
+
+      let runCount = 1;
+      const latestIsEven = latestDigit % 2 === 0;
+      for (let i = ticks.length - 2; i >= 0; i--) {
+        if ((ticks[i].digit % 2 === 0) === latestIsEven) runCount += 1;
+        else break;
+      }
+
+      document.getElementById("streak-readout").textContent =
+        `${runCount}x consecutive ${latestIsEven ? "EVEN" : "ODD"} (latest digit: ${latestDigit})`;
+
+      const maxVal = Math.max(...digitCounts);
+      const minVal = Math.min(...digitCounts);
+      const hotDigit = digitCounts.indexOf(maxVal);
+      const coldDigit = digitCounts.indexOf(minVal);
+      document.getElementById("hot-cold-readout").textContent =
+        `Hottest digit: ${hotDigit} (${maxVal} hits) • Coldest digit: ${coldDigit} (${minVal} hits)`;
+    }
+
+    function renderTickStream() {
+      const stream = document.getElementById("tick-stream");
+      if (!stream) return;
+      const recent = ticks.slice(-20);
+      stream.innerHTML = recent.map((t, idx) =>
+        `<span class="tick-chip ${idx === recent.length - 1 ? "latest" : ""}">${t.digit}</span>`
+      ).join("");
+
+      const total = ticks.length || 1;
+      const evens = ticks.filter((t) => t.digit % 2 === 0).length;
+      const odds = ticks.length - evens;
+      const overs = ticks.filter((t) => t.digit > 4).length;
+      const unders = ticks.filter((t) => t.digit < 5).length;
+
+      document.getElementById("even-odd-ratio").textContent =
+        `${Math.round((evens / total) * 100)}% / ${Math.round((odds / total) * 100)}%`;
+      document.getElementById("over-under-ratio").textContent =
+        `${Math.round((overs / total) * 100)}% / ${Math.round((unders / total) * 100)}%`;
+    }
+
+    function renderDigitGrid() {
+      const grid = document.getElementById("digit-grid");
+      if (!grid) return;
+      const total = digitCounts.reduce((a, b) => a + b, 0) || 1;
+      grid.innerHTML = digitCounts.map((count, d) => {
+        const pct = ((count / total) * 100).toFixed(1);
+        return `
+          <div class="digit-box">
+            <div class="digit-num">${d}</div>
+            <div class="digit-pct">${pct}% (${count})</div>
+            <div class="bar-wrap"><div class="bar-fill" style="width:${Math.min(100, pct * 3)}%"></div></div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function buildContractParams(contractType, stake, duration, barrier = null) {
+      const params = {
+        amount: Number(stake),
+        basis: "stake",
+        contract_type: contractType,
+        currency: "USD",
+        duration: Number(duration),
+        duration_unit: "t",
+        symbol: activeSymbol
+      };
+      if (barrier !== null && barrier !== "") {
+        params.barrier = String(barrier);
+      }
+      return params;
+    }
+
+    function sendContractOrder(contractType, stake, duration, barrier = null, logBox = "manual-log") {
+      if (!ws || ws.readyState !== WebSocket.OPEN) {
+        appendLog(logBox, "Connect to Deriv first before sending orders.", "err");
+        return false;
+      }
+
+      ws.send(JSON.stringify({
+        buy: 1,
+        price: Number(stake),
+        parameters: buildContractParams(contractType, stake, duration, barrier)
+      }));
+      return true;
+    }
+
+    function requestProposal() {
+      if (!ws || ws.readyState !== WebSocket.OPEN) {
+        appendLog("manual-log", "Connect to Deriv first to request a quote.", "err");
+        return;
+      }
+      const contract = document.getElementById("manual-contract").value;
+      const stake = Number(document.getElementById("manual-stake").value);
+      const duration = Number(document.getElementById("manual-duration").value);
+      const barrier = (contract === "DIGITOVER" || contract === "DIGITUNDER")
+        ? document.getElementById("manual-barrier").value
+        : null;
+
+      ws.send(JSON.stringify({
+        proposal: 1,
+        ...buildContractParams(contract, stake, duration, barrier)
+      }));
+    }
+
+    function placeManualTrade() {
+      const contract = document.getElementById("manual-contract").value;
+      const stake = Number(document.getElementById("manual-stake").value);
+      const duration = Number(document.getElementById("manual-duration").value);
+      const barrier = (contract === "DIGITOVER" || contract === "DIGITUNDER")
+        ? document.getElementById("manual-barrier").value
+        : null;
+
+      sendContractOrder(contract, stake, duration, barrier, "manual-log");
+    }
+
+    async function runBulkOrders() {
+      bulkStopFlag = false;
+      const contract = document.getElementById("bulk-contract").value;
+      const stake = Number(document.getElementById("bulk-stake").value);
+      const count = Number(document.getElementById("bulk-count").value);
+      const duration = Number(document.getElementById("bulk-duration").value);
+      const delay = Number(document.getElementById("bulk-delay").value);
+      const barrier = (contract === "DIGITOVER" || contract === "DIGITUNDER")
+        ? document.getElementById("bulk-barrier").value
+        : null;
+
+      appendLog("bulk-log", `Starting bulk batch: ${count}x ${contract} ($${stake}) on ${activeSymbol}`);
+
+      for (let i = 1; i <= count; i++) {
+        if (bulkStopFlag) {
+          appendLog("bulk-log", "Bulk batch stopped by user.", "warn");
+          break;
+        }
+        const ok = sendContractOrder(contract, stake, duration, barrier, "bulk-log");
+        if (!ok) break;
+        if (i < count) {
+          await new Promise((r) => setTimeout(r, delay));
+        }
+      }
+    }
+
+    function stopBulkOrders() {
+      bulkStopFlag = true;
+    }
+
+    function startBot() {
+      botRunning = true;
+      botPnl = 0;
+      document.getElementById("bot-start-btn").textContent = "Bot Running...";
+      appendLog("bot-log", `Bot started (${document.getElementById("bot-strategy").value})`, "ok");
+    }
+
+    function stopBot() {
+      botRunning = false;
+      document.getElementById("bot-start-btn").textContent = "Start Bot";
+      appendLog("bot-log", "Bot stopped.");
+    }
+
+    function evaluateBotRule(latestDigit) {
+      if (ticks.length < 3) return;
+      const strategy = document.getElementById("bot-strategy").value;
+      const stake = Number(document.getElementById("bot-stake").value) || 0.5;
+      const tp = Number(document.getElementById("bot-tp").value) || 10;
+      const sl = Number(document.getElementById("bot-sl").value) || 10;
+
+      if (botPnl >= tp || botPnl <= -sl) {
+        appendLog("bot-log", `Risk limit hit (Session P/L: ${botPnl.toFixed(2)}). Stopping bot.`, "err");
+        stopBot();
+        return;
+      }
+
+      const d1 = ticks[ticks.length - 1].digit;
+      const d2 = ticks[ticks.length - 2].digit;
+      const d3 = ticks[ticks.length - 3].digit;
+
+      let triggeredContract = null;
+      let barrier = null;
+
+      if (strategy === "even_streak" && d1 % 2 !== 0 && d2 % 2 !== 0 && d3 % 2 !== 0) {
+        triggeredContract = "DIGITEVEN";
+      } else if (strategy === "odd_streak" && d1 % 2 === 0 && d2 % 2 === 0 && d3 % 2 === 0) {
+        triggeredContract = "DIGITODD";
+      } else if (strategy === "over_4" && d1 <= 2) {
+        triggeredContract = "DIGITOVER";
+        barrier = 4;
+      } else if (strategy === "under_5" && d1 >= 7) {
+        triggeredContract = "DIGITUNDER";
+        barrier = 5;
+      }
+
+      if (triggeredContract) {
+        botCooldown = true;
+        appendLog("bot-log", `Signal matched (${latestDigit}) -> ${triggeredContract} ($${stake})`, "ok");
+        sendContractOrder(triggeredContract, stake, 1, barrier, "bot-log");
+        setTimeout(() => { botCooldown = false; }, 2500);
+      }
+    }
+
+    function loadTradingView(symbol) {
+      const container = document.getElementById("tv-container");
+      container.dataset.loaded = "1";
+      container.innerHTML = "";
+
+      const widgetDiv = document.createElement("div");
+      widgetDiv.id = "tv_chart_widget";
+      widgetDiv.style.height = "100%";
+      widgetDiv.style.width = "100%";
+      container.appendChild(widgetDiv);
+
+      const script = document.createElement("script");
+      script.src = "https://s3.tradingview.com/tv.js";
+      script.onload = () => {
+        if (window.TradingView) {
+          new window.TradingView.widget({
+            container_id: "tv_chart_widget",
+            autosize: true,
+            symbol: symbol,
+            interval: "1",
+            timezone: "Etc/UTC",
+            theme: "dark",
+            style: "1",
+            locale: "en",
+            toolbar_bg: "#131a26",
+            enable_publishing: false,
+            hide_side_toolbar: false,
+            allow_symbol_change: true
+          });
+        }
+      };
+      container.appendChild(script);
+    }
+
+    renderDigitGrid();
+  </script>
+</body>
+</html>
